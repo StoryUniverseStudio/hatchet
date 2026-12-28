@@ -1,13 +1,24 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.0.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
   "schema": 1,
   "name": "hatchet",
   "title": "Hatchet",
   "description": "A small one-handed axe for Blender, with a forged head and a hickory handle.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/hatchet",
+  "tags": [
+    "axe",
+    "camping",
+    "hand-tool",
+    "hatchet",
+    "hickory",
+    "iron",
+    "steel",
+    "woodworking"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
   "blender": {
     "tested": "5.3"
   },
