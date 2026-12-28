@@ -7,7 +7,7 @@ import bpy, math
 NAME = 'Hatchet'; SMALL = dict(Eye_length=.03, Eye_width=.014, Eye_point=.3)
 # type: (ready-made head, its settings, ready-made handle, its settings). The settings repeat the ready-made ones, and build.py stops if they differ
 TYPES = {
-    'Hatchet': ('Hatchet 140', dict(Seed=6, Length=.14, Edge_width=.08, Body_height=.05, Beard=.5, Edge_curve=.009, Wall=.005, Poll_length=.02, Poll_thickness=.022, Bevel=.015, Bevel_thickness=.0055, **SMALL), 'Hatchet handle 360', dict(Seed=4, Length=.36, Grip_width=.031, Grip_thickness=.022, Eye_depth=.05, Shoulder=.05, Swell=.35, Swell_length=.045, **SMALL)),
+    'Hatchet': ('Hatchet 140', dict(Seed=6, Length=.14, Edge_width=.08, Body_height=.05, Beard=.5, Edge_curve=.009, Wall=.005, Poll_length=.02, Poll_thickness=.022, Bevel=.015, Bevel_thickness=.0055, Corner_radius=.004, Corner_bevel=.2, Back_rounding=.003, Blade_corners=.004, Crown=.5, **SMALL), 'Hatchet handle 360', dict(Seed=4, Length=.36, Grip_width=.031, Grip_thickness=.022, Eye_depth=.05, Shoulder=.05, Swell=.35, Swell_length=.045, **SMALL)),
 }
 
 
