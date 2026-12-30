@@ -19,14 +19,7 @@ git clone https://github.com/StoryUniverseStudio/hatchet
 python3 asset-format/asset_tool.py fetch hatchet
 ```
 
-Then open one of these, or append its **Hatchet** collection:
-
-| File | For | Faces |
-|---|---|---|
-| `Hatchet.blend` | Changing sizes and shapes | Depends on Detail |
-| `Hatchet - Hero.blend` | Close-ups | About 105,000 |
-| `Hatchet - Standard.blend` | Normal shots | About 3,300 |
-| `Hatchet - Background.blend` | Filling a scene | About 410 |
+Then link or append the **Hatchet** collection from `Hatchet.blend`. It has no scripts inside.
 
 Move or turn it with the empty in the middle of the head. Made and tested in Blender 5.3. Older versions haven't been tested.
 
@@ -62,11 +55,24 @@ A general shape, chosen by eye. It isn't a copy of a real hatchet, or of one per
 
 ## Rebuilding it
 
-`python3 asset-format/asset_tool.py fetch hatchet --build` gets the parts as well. Then, from this folder, run:
+You only need this if you change the design. It's described in one file, `Hatchet.json`, which lists the settings, the parts and where each piece goes. There are no scripts here. The shared compiler in [asset-format](https://github.com/StoryUniverseStudio/asset-format) builds the Blender files from it:
 
 ```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
+python3 asset-format/asset_tool.py fetch hatchet --build
+blender -b --factory-startup --python-exit-code 1 -P asset-format/compile.py -- "hatchet/Hatchet.json" --make adjustable
 ```
+
+## Ready-made versions
+
+These are plain meshes that can't be adjusted, for finished scenes. They aren't stored here. Build one with `--make`, such as `--make "Hatchet:Standard"`, or leave out `--make` to build everything.
+
+| Level | For | Faces |
+|---|---|---|
+| Hero | Close-ups | About 105,000 |
+| Standard | Normal shots | About 3,300 |
+| Background | Filling a scene | About 410 |
+
+How recipes work is explained in [RECIPES.md](https://github.com/StoryUniverseStudio/asset-format/blob/v1.5.1/RECIPES.md).
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and exact versions of what this needs are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -90,7 +96,7 @@ See [ambientCG's licence page](https://docs.ambientcg.com/license/) for their te
 
 This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https://www.anthropic.com/) (model ID `claude-opus-5-6`) in [Claude Code](https://claude.com/claude-code).
 
-- **What the AI did:** wrote the Blender Python scripts that generate the models and materials, chose the textures, rendered the previews and wrote this readme.
+- **What the AI did:** wrote the recipe, the parts and the program that builds it, chose the textures, rendered the previews and wrote this readme.
 - **What a person did:** directed the work, set the quality target and reviewed the results.
 - **What isn't from this process:** the texture images, which are ambientCG's work, as credited above.
 
@@ -100,6 +106,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.0.0:** now built from a recipe, `Hatchet.json`, instead of its own scripts. Ready-made files are no longer stored here, because the recipe can build them. The old files and scripts are in version 1.1.1. It looks and works the same
 - **1.1.1:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **1.1.0:** the head is less square. Its corners, back and blade tips are rounded or bevelled, using Axe head 1.1.0
 - **1.0.0:** first version
